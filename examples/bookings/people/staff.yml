@@ -1,0 +1,17 @@
+entities:
+  - name: Person
+    definition: Anyone the clinic keeps a record of.
+    status: approved
+    attributes:
+      name: { type: string, required: true, sensitive: true }
+      email: { type: email, sensitive: true }
+      phone: { type: phone, sensitive: true }
+
+  - name: Practitioner
+    definition: A member of staff who provides services to customers.
+    status: approved
+    aliases: [Provider]
+    extends: Person
+    attributes:
+      licenceNumber: { type: string, required: true }
+      specialities: { type: list }

@@ -1,0 +1,7 @@
+name: How to record refunds
+definition: Whether a refund is a negative payment or a concept of its own.
+status: open
+affects: Payment
+options:
+  - Negative payment. Simple, but totals need care.
+  - Separate concept. Clearer history, one more thing to maintain.

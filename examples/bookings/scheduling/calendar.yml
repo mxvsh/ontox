@@ -1,0 +1,40 @@
+# One file can hold several definitions: use a list under a kind.
+entities:
+  - name: Time Off
+    definition: A reservation a practitioner makes for themselves.
+    status: approved
+    extends: Reservation
+    attributes:
+      reason: { type: string, sensitive: true }
+
+  - name: Slot
+    definition: A stretch of time that is free to be booked.
+    status: approved
+    aliases: [Opening]
+    attributes:
+      startsAt: { type: datetime, required: true }
+      length: { type: duration, required: true }
+    relations:
+      - offeredBy: Practitioner
+        cardinality: many-to-one
+    rules:
+      - Slots of the same practitioner never overlap.
+
+  - name: Service
+    definition: Something the clinic offers, with a set length and price.
+    status: approved
+    aliases: [Treatment]
+    attributes:
+      name: { type: string, required: true }
+      length: { type: duration, required: true }
+      price: { type: money, required: true }
+      active:
+        type: boolean
+        required: true
+        notes: Inactive services can't be booked.
+    relations:
+      - providedBy: Practitioner
+        cardinality: many-to-many
+    examples:
+      - { name: First consultation, length: 45 min, price: $90 }
+      - { name: Follow-up, length: 20 min, price: $45 }

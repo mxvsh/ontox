@@ -1,0 +1,176 @@
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "@fontsource-variable/martian-mono/wdth.css";
+
+@source ".";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Colour has one job here: telling kinds apart. Every kind has a hue; lightness
+ * and chroma are fixed by the theme so that all of them stay equally readable.
+ */
+:root {
+	color-scheme: light;
+	--accent-base: #0e7c66;
+
+	--canvas: oklch(0.975 0.004 180);
+	--surface: oklch(1 0 0);
+	--sunken: oklch(0.955 0.006 180);
+	--ink: oklch(0.23 0.018 200);
+	--muted: oklch(0.44 0.016 200);
+	--faint: oklch(0.54 0.014 200);
+	--line: oklch(0.905 0.007 190);
+	--edge: oklch(0.8 0.012 190);
+	--wire: oklch(0.66 0.016 195);
+	--accent: oklch(from var(--accent-base) min(l, 0.53) c h);
+	--on-accent: oklch(1 0 0);
+	--wash: oklch(from var(--accent-base) 0.945 min(c, 0.035) h);
+	--danger: oklch(0.52 0.17 25);
+	--caution: oklch(0.52 0.11 70);
+
+	--kind-ink-l: 0.49;
+	--kind-ink-c: 0.115;
+	--kind-wash-l: 0.95;
+	--kind-wash-c: 0.028;
+	--kind-line-l: 0.8;
+	--kind-line-c: 0.07;
+
+	--float:
+		0 1px 2px oklch(0.2 0.02 200 / 0.06),
+		0 12px 32px -8px oklch(0.2 0.02 200 / 0.2);
+}
+
+[data-theme="dark"] {
+	color-scheme: dark;
+
+	--canvas: oklch(0.185 0.01 200);
+	--surface: oklch(0.22 0.011 200);
+	--sunken: oklch(0.26 0.012 200);
+	--ink: oklch(0.94 0.006 190);
+	--muted: oklch(0.76 0.012 195);
+	--faint: oklch(0.65 0.013 195);
+	--line: oklch(0.3 0.012 200);
+	--edge: oklch(0.42 0.015 200);
+	--wire: oklch(0.57 0.016 198);
+	--accent: oklch(from var(--accent-base) 0.78 min(c, 0.12) h);
+	--on-accent: oklch(0.2 0.02 200);
+	--wash: oklch(from var(--accent-base) 0.31 min(c, 0.045) h);
+	--danger: oklch(0.75 0.13 25);
+	--caution: oklch(0.8 0.11 80);
+
+	--kind-ink-l: 0.8;
+	--kind-ink-c: 0.095;
+	--kind-wash-l: 0.31;
+	--kind-wash-c: 0.04;
+	--kind-line-l: 0.47;
+	--kind-line-c: 0.065;
+
+	--float: 0 1px 2px oklch(0 0 0 / 0.3), 0 12px 32px -8px oklch(0 0 0 / 0.6);
+}
+
+@theme inline {
+	--color-*: initial;
+	--color-canvas: var(--canvas);
+	--color-surface: var(--surface);
+	--color-sunken: var(--sunken);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-faint: var(--faint);
+	--color-line: var(--line);
+	--color-edge: var(--edge);
+	--color-accent: var(--accent);
+	--color-on-accent: var(--on-accent);
+	--color-wash: var(--wash);
+	--color-danger: var(--danger);
+	--color-caution: var(--caution);
+	--color-transparent: transparent;
+	--color-current: currentColor;
+
+	--font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "Martian Mono Variable", ui-monospace, monospace;
+
+	--text-2xs: 0.6875rem;
+	--text-2xs--line-height: 1rem;
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1.125rem;
+	--text-sm: 0.84375rem;
+	--text-sm--line-height: 1.25rem;
+	--text-base: 0.9375rem;
+	--text-base--line-height: 1.5rem;
+	--text-lg: 1.125rem;
+	--text-lg--line-height: 1.5rem;
+	--text-xl: 1.5rem;
+	--text-xl--line-height: 1.8rem;
+	--text-2xl: 2.25rem;
+	--text-2xl--line-height: 2.5rem;
+
+	--shadow-float: var(--float);
+}
+
+@utility font-mono {
+	/* Martian Mono is wide by nature. Condensed, it sits well next to the sans. */
+	font-stretch: 80%;
+	letter-spacing: -0.01em;
+}
+
+@utility kind-ink {
+	color: oklch(var(--kind-ink-l) var(--kind-ink-c) var(--hue));
+}
+
+@utility kind-wash {
+	background-color: oklch(var(--kind-wash-l) var(--kind-wash-c) var(--hue));
+}
+
+@utility kind-line {
+	border-color: oklch(var(--kind-line-l) var(--kind-line-c) var(--hue));
+}
+
+@layer base {
+	html {
+		font-family: var(--font-sans);
+		font-size: 16px;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	body {
+		background: var(--canvas);
+		color: var(--ink);
+		font-size: 0.9375rem;
+		line-height: 1.5rem;
+	}
+
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+
+	*,
+	::before,
+	::after {
+		border-color: var(--line);
+		scrollbar-width: thin;
+		scrollbar-color: var(--edge) transparent;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+		border-radius: 4px;
+	}
+
+	::selection {
+		background: var(--wash);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		/* biome-ignore lint/complexity/noImportantStyles: has to win everywhere */
+		animation-duration: 0.01ms !important;
+		/* biome-ignore lint/complexity/noImportantStyles: has to win everywhere */
+		transition-duration: 0.01ms !important;
+	}
+}

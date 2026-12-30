@@ -1,0 +1,16 @@
+name: Get paid
+definition: How a completed booking turns into money received.
+status: draft
+trigger: A booking is completed.
+outcome: The invoice is settled.
+
+steps:
+  - name: Send the invoice
+    actor: Billing clerk
+    uses: [Invoice, Booking]
+  - name: Take the payment
+    actor: Card processor
+    uses: Payment
+  - name: Match payment to invoice
+    actor: Billing clerk
+    uses: [Payment, Invoice]

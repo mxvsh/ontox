@@ -1,0 +1,17 @@
+- name: Cancellation policy
+  definition: Customers can cancel for free until 24 hours before the booking starts.
+  status: approved
+  setBy: Clinic
+  appliesTo: Booking
+  rules:
+    - Later cancellations are charged at half the price of the service.
+    - The clinic never charges for a cancellation it makes itself.
+
+- name: Data retention policy
+  definition: Customer records are kept for as long as the law requires, then erased.
+  status: draft
+  setBy: Clinic
+  appliesTo: [Customer, Booking]
+  implements: Privacy law
+  questions:
+    - Who approves an early request for erasure?

@@ -1,0 +1,13 @@
+# The file name says these are roles, so `kind:` isn't needed.
+- name: Booker
+  definition: Whoever arranges the booking. Usually the customer.
+  playedBy: Customer
+  responsibleFor: [Booking]
+
+- name: Receptionist
+  definition: Manages the calendar and helps customers who call or walk in.
+  responsibleFor: [Slot, Booking]
+
+- name: Billing clerk
+  definition: Sends invoices and follows up on late payments.
+  responsibleFor: [Invoice, Payment]

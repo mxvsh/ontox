@@ -1,0 +1,32 @@
+{
+	"name": "@ontox/app",
+	"version": "0.0.0",
+	"private": true,
+	"description": "The website. Reads a compiled ontology and nothing else.",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"typecheck": "tsc"
+	},
+	"dependencies": {
+		"@ontox/core": "workspace:*",
+		"@ontox/ui": "workspace:*",
+		"clsx": "^2.1.1",
+		"elkjs": "^0.12.2",
+		"lucide-react": "^1.97.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-markdown": "^10.1.0",
+		"remark-gfm": "^4.0.1"
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.4.0",
+		"tailwindcss": "^4.3.5",
+		"vite": "^8.4.6"
+	}
+}

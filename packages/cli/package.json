@@ -1,0 +1,46 @@
+{
+	"name": "ontox",
+	"version": "0.1.0",
+	"description": "Turn a folder of YAML into a website for exploring your ontology.",
+	"keywords": [
+		"ontology",
+		"domain-model",
+		"yaml",
+		"glossary",
+		"documentation",
+		"diagram",
+		"static-site",
+		"cli"
+	],
+	"license": "Apache-2.0",
+	"homepage": "https://github.com/mxvsh/ontox#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/mxvsh/ontox.git",
+		"directory": "packages/cli"
+	},
+	"bugs": "https://github.com/mxvsh/ontox/issues",
+	"type": "module",
+	"bin": {
+		"ontox": "dist/index.js"
+	},
+	"files": [
+		"dist"
+	],
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "bun test",
+		"typecheck": "tsc",
+		"prepublishOnly": "cd ../.. && bun run build"
+	},
+	"devDependencies": {
+		"@ontox/app": "workspace:*",
+		"@ontox/core": "workspace:*",
+		"@types/bun": "^1.5.0",
+		"@types/node": "^26.6.12",
+		"tsdown": "^0.23.13"
+	}
+}

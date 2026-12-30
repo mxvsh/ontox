@@ -1,0 +1,8 @@
+- name: Clinic
+  definition: The business that offers services and employs the staff.
+  runs: [Booking site, Front desk]
+
+- name: Card processor
+  definition: The outside company that charges cards on the clinic's behalf.
+  worksFor: Clinic
+  handles: Payment

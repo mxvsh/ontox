@@ -1,0 +1,48 @@
+# The centre of the model: most other concepts exist because of a booking.
+name: Booking
+definition: A reserved time for a customer to receive a service.
+status: approved
+aliases: [Appointment]
+extends: Reservation
+
+attributes:
+  reference:
+    type: string
+    required: true
+    notes: Short code the customer quotes when they call.
+  state:
+    type: enum
+    required: true
+    values: [requested, confirmed, completed, cancelled]
+  notes:
+    type: text
+    sensitive: true
+    notes: What the customer told us. It may include health details.
+
+relations:
+  - reserves: Service
+    cardinality: many-to-one
+    definition: The service the customer will receive.
+    rules:
+      - The service must be active when the booking is made.
+    examples:
+      - { booking: BK-1042, service: First consultation }
+  - madeBy: Customer
+    cardinality: many-to-one
+  - heldIn: Slot
+    cardinality: one-to-one
+
+rules:
+  - A booking cannot start in the past.
+  - A cancelled booking cannot be confirmed again. The customer makes a new one.
+
+questions:
+  - Can one booking cover two services back to back?
+
+examples:
+  - reference: BK-1042
+    startsAt: 2027-01-12T10:00
+    state: confirmed
+  - reference: BK-1043
+    startsAt: 2027-01-12T11:30
+    state: requested

@@ -1,0 +1,17 @@
+- name: Double booking
+  definition: Two customers request the same slot within a second of each other.
+  status: passing
+  tests: [Booking, Slot]
+  given: One free slot at 10:00.
+  when: Two customers request it at the same time.
+  then: One booking is made. The other customer is shown the next free slot.
+
+- name: Late cancellation
+  definition: A customer cancels three hours before the booking starts.
+  status: open
+  tests: [Cancellation policy, Invoice]
+  given: A confirmed booking for today at 15:00.
+  when: The customer cancels at 12:00.
+  then: The booking is cancelled and half the price is invoiced.
+  questions:
+    - The invoice rules say bookings must be completed first. Which rule wins?

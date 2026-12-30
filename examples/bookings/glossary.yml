@@ -1,0 +1,5 @@
+# Words that need a definition but aren't part of the model.
+terms:
+  No-show: A customer who doesn't arrive and didn't cancel.
+  Walk-in: A customer who arrives without a booking.
+  Credit note: A document that corrects an invoice that was already sent.

@@ -1,0 +1,12 @@
+# A relationship can also be written on its own, or used to define a verb once.
+relationships:
+  - name: requestedThrough
+    from: Booking
+    to: Booking site
+    cardinality: many-to-one
+    definition: Where the customer made the request.
+    owner: Receptionist
+
+  # No `from` or `to`: this defines the verb wherever it is used.
+  - name: madeBy
+    definition: The person who asked for it and is accountable for turning up.

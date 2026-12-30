@@ -1,0 +1,23 @@
+{
+	"name": "@ontox/core",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Compiles a folder of YAML definitions into one ontology.",
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": "./src/index.ts",
+		"./node": "./src/node.ts"
+	},
+	"scripts": {
+		"test": "bun test",
+		"typecheck": "tsc"
+	},
+	"dependencies": {
+		"yaml": "^2.9.1"
+	},
+	"devDependencies": {
+		"@types/bun": "^1.5.0",
+		"@types/node": "^26.6.12"
+	}
+}

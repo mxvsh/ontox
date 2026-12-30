@@ -1,0 +1,23 @@
+name: Invoice
+definition: A request for payment for one or more bookings.
+status: approved
+aliases: [Bill]
+
+attributes:
+  number: { type: string, required: true }
+  total: { type: money, required: true }
+  dueOn: { type: date, required: true }
+
+relations:
+  - bills: Booking
+    cardinality: one-to-many
+    definition: The bookings the customer is being charged for.
+  - sentTo: Customer
+    cardinality: many-to-one
+
+rules:
+  - An invoice is only sent after its bookings are completed.
+  - A sent invoice never changes. Corrections use a credit note.
+
+examples:
+  - { number: INV-2027-007, total: $90, dueOn: 2027-01-26 }

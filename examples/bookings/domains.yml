@@ -1,0 +1,5 @@
+# Folders already become domains. This only adds a definition to each.
+domains:
+  Scheduling: What can be booked, when, and with whom.
+  People: Everyone who takes part, on either side of the desk.
+  Billing: What is owed and what has been paid.

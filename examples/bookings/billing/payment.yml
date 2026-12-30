@@ -1,0 +1,16 @@
+name: Payment
+definition: Money received from a customer.
+status: draft
+
+attributes:
+  amount: { type: money, required: true }
+  receivedAt: { type: datetime, required: true }
+  method: { type: enum, values: [card, cash, transfer] }
+
+relations:
+  - settles: Invoice
+    cardinality: many-to-one
+    definition: The invoice this payment goes towards, in full or in part.
+
+questions:
+  - How do we record a refund, as a negative payment or as its own concept?

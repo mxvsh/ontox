@@ -1,0 +1,25 @@
+name: Book an appointment
+definition: How a customer goes from needing a service to holding a confirmed booking.
+status: approved
+trigger: A customer needs a service.
+outcome: The booking is confirmed and the slot is taken.
+
+steps:
+  - name: Choose a service
+    actor: Booker
+    uses: Service
+    on: Booking site
+  - name: Pick a time
+    description: Only slots long enough for the service are shown.
+    actor: Booker
+    uses: Slot
+    on: Booking site
+  - name: Request the booking
+    actor: Booker
+    uses: [Booking, Customer]
+    on: Booking site
+  - name: Confirm
+    description: Automatic for returning customers. A receptionist checks new ones.
+    actor: Receptionist
+    uses: Booking
+    on: Front desk

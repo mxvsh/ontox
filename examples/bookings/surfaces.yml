@@ -1,0 +1,11 @@
+- name: Booking site
+  definition: The public page where customers find a time and book it.
+  status: approved
+  usedBy: Booker
+  shows: [Service, Slot]
+
+- name: Front desk
+  definition: The screen staff keep open during the day, with the calendar and arrivals.
+  status: approved
+  usedBy: Receptionist
+  shows: [Booking, Slot, Customer]

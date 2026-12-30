@@ -1,0 +1,15 @@
+name: Reservation
+definition: Any hold on time in the calendar, whether or not a customer is involved.
+status: approved
+
+attributes:
+  startsAt: { type: datetime, required: true }
+  endsAt: { type: datetime, required: true }
+
+relations:
+  - blocks: Practitioner
+    cardinality: many-to-one
+    definition: The person who is unavailable while the reservation lasts.
+
+rules:
+  - A reservation must end after it starts.

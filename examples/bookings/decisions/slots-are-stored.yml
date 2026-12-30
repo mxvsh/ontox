@@ -1,0 +1,7 @@
+name: Slots are stored, not calculated
+definition: We save each slot when a practitioner opens their calendar, instead of working it out on request.
+status: accepted
+decidedOn: 2026-11-18
+affects: [Slot, Booking]
+context: Calculating free time on every visit was slow for practitioners with irregular hours.
+consequence: Changing opening hours means rewriting slots that haven't been booked yet.

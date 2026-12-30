@@ -1,0 +1,46 @@
+# Everything in this file is optional. Delete it and ontox arranges the site by itself.
+title: Bookings
+description: >
+  How a small clinic takes appointments, from the first request to the paid
+  invoice. Each concept is defined once, and everything else links back to it.
+
+# theme:
+#   accent: "#0e7c66"
+
+# Your own kinds of definition. Anything with `kind: regulation` uses this.
+kinds:
+  regulation:
+    icon: shield
+    hue: 262
+
+# The sidebar, in your order and with your labels.
+sidebar:
+  - overview
+  - explorer
+  - map
+  - section: Model
+    items:
+      - ecosystem
+      - entities
+      - relationships
+      - label: Sensitive data
+        icon: lock
+        filter: { sensitive: true }
+        view: table
+  - section: Activity
+    items:
+      - roles
+      - processes
+      - surfaces
+  - section: Assurance
+    items:
+      - policies
+      - kind: regulation
+        view: cards
+      - scenarios
+      - kind: decision
+        view: table
+  - section: Reference
+    items:
+      - page: guide/how-we-model.md
+      - glossary

@@ -1,0 +1,6 @@
+# A kind ontox doesn't know. It gets its own section, with no code needed.
+kind: regulation
+name: Privacy law
+definition: The legal limits on what personal data we may keep, and for how long.
+protects: [Customer, Practitioner]
+reviewEvery: 12 months
