@@ -9,14 +9,14 @@ npx ontox dev my-ontology
 
 Needs Node 22 or newer.
 
-![A map of a booking business, with the path from Payment to Practitioner highlighted](https://raw.githubusercontent.com/mxvsh/ontox/main/docs/map.png)
+![A map of a booking business, with the path from Payment to Practitioner highlighted](https://cdn.jsdelivr.net/gh/mxvsh/ontox@main/docs/map.png)
 
 - **One definition each.** Links in the other direction, sections and diagrams are worked out for you.
 - **Your structure.** Keep your folders, add your own fields and kinds, and arrange the sidebar as you like.
 - **Trace how things connect.** Pick two concepts and see the path between them.
 - **Host it anywhere.** The result is a folder of static files.
 
-![The Booking entity open beside the list of entities, showing its relations](https://raw.githubusercontent.com/mxvsh/ontox/main/docs/entity.png)
+![The Booking entity open beside the list of entities, showing its relations](https://cdn.jsdelivr.net/gh/mxvsh/ontox@main/docs/entity.png)
 
 ## Commands
 
