@@ -12,12 +12,12 @@ ontox reads a folder of YAML and builds a site with pages, tables, diagrams and 
 
 1. **Look first.** Read `ontox.config.yml` if there is one, and a few existing files. Follow their naming, folders and level of detail.
 2. **Write or edit** definitions in the format below.
-3. **Run `npx ontox check <folder>`** after every change. It prints file, line and reason. Fix every error. Fix warnings too, unless the user wants to leave a gap.
-4. **To show the result**, run `npx ontox dev <folder>` (port 4400, reloads on save). It keeps running, so start it in the background.
+3. **Run `npx @ontox/cli check <folder>`** after every change. It prints file, line and reason. Fix every error. Fix warnings too, unless the user wants to leave a gap.
+4. **To show the result**, run `npx @ontox/cli dev <folder>` (port 4400, reloads on save). It keeps running, so start it in the background.
 
-To start from nothing: `npx ontox init <folder>` copies a complete example. Replace its content, don't add to it.
+To start from nothing: `npx @ontox/cli init <folder>` copies a complete example. Replace its content, don't add to it.
 
-Only run `npx ontox publish <version>` when the user asks for a version. It saves a permanent snapshot in `.ontox/versions/`, which is meant to be committed. Never edit those files.
+Only run `npx @ontox/cli publish <version>` when the user asks for a version. It saves a permanent snapshot in `.ontox/versions/`, which is meant to be committed. Never edit those files.
 
 ## A definition
 

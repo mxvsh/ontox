@@ -1,5 +1,5 @@
 {
-	"name": "ontox",
+	"name": "@ontox/cli",
 	"version": "0.1.0",
 	"description": "Turn a folder of YAML into a website for exploring your ontology.",
 	"keywords": [
@@ -27,6 +27,9 @@
 	"files": [
 		"dist"
 	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"engines": {
 		"node": ">=22"
 	},

@@ -11,7 +11,7 @@ export async function init(folder = "my-ontology") {
 	await cp(templateFolder, target, { recursive: true });
 	console.log(`${style.green("✓")} Created ${folder}
 
-  ${style.cyan(`npx ontox dev ${folder}`)}
+  ${style.cyan(`npx @ontox/cli dev ${folder}`)}
 
 The example is a small booking business. Change it, or replace it with your own.`);
 }

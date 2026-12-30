@@ -3,11 +3,11 @@
 Turn a folder of YAML into a website for exploring your ontology: pages, tables, diagrams and source, all from one definition of each concept.
 
 ```bash
-npx ontox init my-ontology
-npx ontox dev my-ontology
+npx @ontox/cli init my-ontology
+npx @ontox/cli dev my-ontology
 ```
 
-Needs Node 22 or newer.
+Needs Node 22 or newer. To type `ontox` instead of `npx @ontox/cli`, install it with `npm install -g @ontox/cli`.
 
 ![A map of a booking business, with the path from Payment to Practitioner highlighted](https://cdn.jsdelivr.net/gh/mxvsh/ontox@main/docs/map.png)
 
@@ -39,7 +39,7 @@ npx skills add mxvsh/ontox
 
 Then ask for something like "describe our billing domain as an ontology with ontox".
 
-Without the skill, tell your agent to run `npx ontox skill`, which prints the same guide for the version you have. Folders made with `ontox init` include an `AGENTS.md` that says so.
+Without the skill, tell your agent to run `npx @ontox/cli skill`, which prints the same guide for the version you have. Folders made with `ontox init` include an `AGENTS.md` that says so.
 
 ## Writing definitions
 

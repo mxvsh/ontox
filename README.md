@@ -3,9 +3,9 @@
 Turn a folder of YAML into a website for exploring your ontology.
 
 ```bash
-npx ontox init my-ontology   # start from a small example
-npx ontox dev my-ontology    # open the site, reloads as you edit
-npx ontox build my-ontology  # write a static site you can host anywhere
+npx @ontox/cli init my-ontology   # start from a small example
+npx @ontox/cli dev my-ontology    # open the site, reloads as you edit
+npx @ontox/cli build my-ontology  # write a static site you can host anywhere
 ```
 
 ![A map of a booking business, with the path from Payment to Practitioner highlighted](docs/map.png)
